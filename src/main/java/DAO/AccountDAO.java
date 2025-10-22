@@ -43,4 +43,28 @@ public class AccountDAO
 
     return accounts;
   }
+
+  public Account createAccount(Account account)
+  {
+    Connection connection = ConnectionUtil.getConnection();
+
+    try
+    {
+      String sql = "INSERT INTO account (username, password) VALUES (?, ?)";
+      PreparedStatement ps = connection.prepareStatement(sql);
+
+      ps.setString(1, account.getUsername());
+      ps.setString(2, account.getPassword());
+
+      ps.executeQuery();
+      return account;
+    }
+
+    catch(SQLException e)
+    {
+      System.out.println(e.getMessage());
+    }
+
+    return null;
+  }
 }
