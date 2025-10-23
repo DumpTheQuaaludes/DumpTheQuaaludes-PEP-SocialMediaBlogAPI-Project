@@ -22,14 +22,15 @@ public class AccountService
   }
 
   //get all the accounts from table
-  public List<Account> getAllAccounts()
+  public List<Account> returnAllAccounts()
   {
     return accountDAO.getAllAccounts();
   }
 
+  // Question 1 - Process new User Registrations
   public Account createAccount(Account account)
   {
-    List<Account> make_list = getAllAccounts();
+    List<Account> make_list = returnAllAccounts();
 
     //check if username exists
     for(Account a : make_list)
@@ -42,4 +43,31 @@ public class AccountService
 
     return accountDAO.createAccount(account);
   }
+
+  // Question 2 - Process User Logins
+  public Boolean userLogin(Account account)
+  {
+    List<Account> accounts = returnAllAccounts();
+
+    for(Account a : accounts)
+    {
+      boolean username_match = a.getUsername().equals(account.getUsername());
+      boolean password_match = a.getPassword().equals(account.getPassword());
+
+      if(username_match && password_match)
+      {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  // Question 3 - Process creation of messages
+  // Question 4 - Retrieve all messages
+  // Question 5 - Retrieve message by ID
+  // Question 6 - Delete message identified by a message ID
+  // Question 7 - Update a message text identified by message ID
+  // Question 8 - Retrieve all messages written by a particular user
+
 }
