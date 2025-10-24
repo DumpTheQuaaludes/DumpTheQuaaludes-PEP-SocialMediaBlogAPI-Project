@@ -25,7 +25,7 @@ public class MessageDAO
 
     try
     {
-      String sql = "INSERT INTO messages (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?)";
+      String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?)";
       PreparedStatement ps = connection.prepareStatement(sql);
 
       //prepared statement
@@ -57,16 +57,16 @@ public class MessageDAO
     {
       // SQL logic
       // Get the name of the table and columns
-      String sql = "SELECT * FROM messages";
+      String sql = "SELECT * FROM message";
       PreparedStatement ps = connection.prepareStatement(sql);
       ResultSet rs = ps.executeQuery();
 
       while(rs.next())
       {
-        Message message = new Message(rs.getInt("id"), 
-                                      rs.getInt("post_by"),
-                                      rs.getString("message"),
-                                      rs.getLong("time_posted"));
+        Message message = new Message(rs.getInt("message_id"), 
+                                      rs.getInt("posted_by"),
+                                      rs.getString("message_text"),
+                                      rs.getLong("time_posted_epoch"));
         messages.add(message);
       }
     }
@@ -88,7 +88,7 @@ public class MessageDAO
 
     try
     {
-      String sql = "SELECT * FROM messages WHERE message_id = ?";
+      String sql = "SELECT * FROM message WHERE message_id = ?";
       PreparedStatement ps = connection.prepareStatement(sql);
 
       ps.setInt(1, find_message_id);
@@ -183,7 +183,7 @@ public class MessageDAO
 
     try
     {
-      String sql = "SELECT * FROM messages WHERE account_id = ?";
+      String sql = "SELECT * FROM message WHERE posted_by = ?";
       PreparedStatement ps = connection.prepareStatement(sql);
 
       ps.setInt(1, user_id);
