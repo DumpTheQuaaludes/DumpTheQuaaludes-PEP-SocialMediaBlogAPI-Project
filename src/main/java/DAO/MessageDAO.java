@@ -175,8 +175,38 @@ public class MessageDAO
   //---------------------------------------------------------------------------
   // Question 8
   //---------------------------------------------------------------------------
-  public List<Message> getAllMessagesByUser()
+  public List<Message> getAllMessagesByUser(int user_id)
   {
+    Connection connection = ConnectionUtil.getConnection();
+    List<Message> messages = new ArrayList<>();
+
+    try
+    {
+      String sql = "SELECT * FROM messages WHERE account_id = ?";
+      PreparedStatement ps = connection.prepareStatement(sql);
+
+      ps.setInt(1, user_id);
+
+      ResultSet rs = ps.executeQuery();
+
+      while(rs.next())
+      {
+        Message message = new Message (rs.getInt("message_id"),
+                                       user_id,
+                                       rs.getString("message_text"),
+                                       rs.getLong("time_posted_epoch")
+                                       );
+        messages.add(message);
+      }
+
+      return messages;
+    }
+
+    catch(SQLException e)
+    {
+      System.out.println(e.getMessage());
+    }
+
     return null;
   }
 }
