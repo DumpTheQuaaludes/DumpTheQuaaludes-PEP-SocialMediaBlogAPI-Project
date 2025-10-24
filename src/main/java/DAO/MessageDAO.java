@@ -139,4 +139,44 @@ public class MessageDAO
     return false;
   }
   
+  //---------------------------------------------------------------------------
+  // Question 7
+  //---------------------------------------------------------------------------
+  public Message updateMessageByID(Message update_message)
+  {
+    Connection connection = ConnectionUtil.getConnection();
+
+    try
+    {
+      String sql = "SELECT * FROM message WHERE message_id = ?";
+      PreparedStatement ps = connection.prepareStatement(sql);
+      ps.setInt(1, update_message.getMessage_id());
+
+      ResultSet rs = ps.executeQuery();
+
+      if(rs.next())
+      {
+        update_message.setPosted_by(rs.getInt("posted_by"));
+        update_message.setMessage_text(rs.getString("message_text"));
+        update_message.setTime_posted_epoch(rs.getLong("time_posted_epoch"));
+      }
+
+      return update_message;
+    }
+
+    catch(SQLException e)
+    {
+      System.out.println(e.getMessage());
+    } 
+
+    return null;
+  }
+
+  //---------------------------------------------------------------------------
+  // Question 8
+  //---------------------------------------------------------------------------
+  void List<Message> getAllMessagesByUser()
+  {
+    return
+  }
 }
