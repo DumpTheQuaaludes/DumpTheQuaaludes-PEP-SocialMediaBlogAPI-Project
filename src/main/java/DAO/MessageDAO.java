@@ -85,6 +85,7 @@ public class MessageDAO
   public Message getMessageByID(int find_message_id)
   {
     Connection connection = ConnectionUtil.getConnection();
+
     try
     {
       String sql = "SELECT * FROM messages WHERE message_id = ?";
