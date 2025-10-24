@@ -7,6 +7,8 @@ import io.javalin.http.Context;
 import Service.AccountService;
 import Service.MessageService;
 
+import static org.mockito.ArgumentMatchers.nullable;
+
 import Model.Account;
 import Model.Message;
 
@@ -78,6 +80,16 @@ public class SocialMediaController {
     {
         Account account = ctx.bodyAsClass(Account.class);
         Account created_account = accountService.createAccount(account);
+
+        if(created_account != null)
+        {
+            ctx.json(created_account).status(200);
+        }
+
+        else
+        {
+            ctx.status(400);
+        }
     }
 
     //---------------------------------------------------------------------------
@@ -85,7 +97,18 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     private void loginUser(Context ctx)
     {
+        Account account = ctx.bodyAsClass(Account.class);
+        Account account_login = accountService.createAccount(account);
 
+        if(account_login != null)
+        {
+            ctx.json(account_login).status(200);
+        }
+
+        else
+        {
+            ctx.status(401);
+        }
     }
 
     //---------------------------------------------------------------------------
@@ -93,7 +116,18 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     private void createMessage(Context ctx)
     {
+        Message message = ctx.bodyAsClass(Message.class);
+        Message create_message = messageService.createMessage(message);
 
+        if(create_message != null)
+        {
+            ctx.json(create_message).status(200);
+        }
+
+        else
+        {
+            ctx.status(400);
+        }
     }
 
     //---------------------------------------------------------------------------
