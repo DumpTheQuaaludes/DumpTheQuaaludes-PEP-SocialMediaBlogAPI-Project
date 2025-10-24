@@ -175,8 +175,8 @@ public class MessageDAO
   //---------------------------------------------------------------------------
   // Question 8
   //---------------------------------------------------------------------------
-  void List<Message> getAllMessagesByUser()
+  public List<Message> getAllMessagesByUser()
   {
-    return
+    return null;
   }
 }
