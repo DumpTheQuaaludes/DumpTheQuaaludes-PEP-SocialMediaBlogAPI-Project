@@ -115,14 +115,20 @@ public class MessageDAO
   //---------------------------------------------------------------------------
   // Question 6
   //---------------------------------------------------------------------------
-  /*
-  public Message deleteMessageFromDB(int message_id)
+  public boolean deleteMessageFromDB(int message_id)
   {
     Connection connection = ConnectionUtil.getConnection();
     
     try
     {
-      String sql = "";
+      String sql = "DELETE FROM message WHERE message_id = ?";
+      PreparedStatement ps = connection.prepareStatement(sql);
+
+      ps.setInt(1, message_id);
+
+      ps.executeQuery();
+
+      return true;
     }
 
     catch(SQLException e)
@@ -130,7 +136,7 @@ public class MessageDAO
       System.out.println(e.getMessage());
     }
 
-    return null;
+    return false;
   }
-  */
+  
 }
