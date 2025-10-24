@@ -38,10 +38,16 @@ public class MessageService
   public boolean verifyMessage(Message message)
   {
     // is message_text blank?
-    boolean emptyMessage = message.getMessage_text().isEmpty();
+    if (message.getMessage_text().isEmpty())
+    {
+      return false;
+    }
 
     // is message_text is greater than 255?
-    boolean lengthMessage = (message.getMessage_text().length() <= 255);
+    if (message.getMessage_text().length() < 255)
+    {
+      return false;
+    }
 
     // does account exist?
     boolean accountExists = false;
@@ -53,13 +59,13 @@ public class MessageService
         accountExists = true;
       }
     }
-    
-    if(emptyMessage && lengthMessage && accountExists)
+
+    if(!accountExists)
     {
-      return true;
+      return false;
     }
 
-    return false;
+    return true;
   }
 
   // Question 3 - Process creation of messages
