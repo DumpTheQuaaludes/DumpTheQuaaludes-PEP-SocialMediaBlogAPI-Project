@@ -1,7 +1,11 @@
 package Controller;
 
+import Service.AccountService;
 import io.javalin.Javalin;
 import io.javalin.http.Context;
+
+import Service.AccountService;
+import Service.MessageService;
 
 /**
  * TODO: You will need to write your own endpoints and handlers for your controller. The endpoints you will need can be
@@ -14,6 +18,16 @@ public class SocialMediaController {
      * suite must receive a Javalin object from this method.
      * @return a Javalin app object which defines the behavior of the Javalin controller.
      */
+
+    private AccountService accountService;
+    private MessageService messageService;
+
+    public SocialMediaController()
+    {
+        accountService = new AccountService();
+        messageService = new MessageService();
+    }
+
     public Javalin startAPI() {
         Javalin app = Javalin.create();
         app.get("example-endpoint", this::exampleHandler);
