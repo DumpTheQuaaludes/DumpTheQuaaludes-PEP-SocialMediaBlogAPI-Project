@@ -63,11 +63,6 @@ public class AccountService
     return false;
   }
 
-  // Question 3 - Process creation of messages
-  // Question 4 - Retrieve all messages
-  // Question 5 - Retrieve message by ID
-  // Question 6 - Delete message identified by a message ID
-  // Question 7 - Update a message text identified by message ID
-  // Question 8 - Retrieve all messages written by a particular user
+  
 
 }

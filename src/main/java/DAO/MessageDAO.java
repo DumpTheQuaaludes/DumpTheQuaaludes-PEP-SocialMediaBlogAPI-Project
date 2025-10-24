@@ -46,4 +46,32 @@ public class MessageDAO
 
     return messages;
   }
+
+  public Message createMessage(Message message)
+  {
+    Connection connection = ConnectionUtil.getConnection();
+
+    try
+    {
+      String sql = "INSERT INTO messages (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?)";
+      PreparedStatement ps = connection.prepareStatement(sql);
+
+      //prepared statement
+      ps.setInt(1, message.getMessage_id());
+      ps.setString(2, message.getMessage_text());
+      ps.setLong(3, message.getTime_posted_epoch());
+      
+      ps.executeUpdate();
+      return message;
+    }
+    
+    catch(SQLException e)
+    {
+      System.out.println(e.getMessage());
+    }
+
+    return null;
+  }
+
+  
 }
