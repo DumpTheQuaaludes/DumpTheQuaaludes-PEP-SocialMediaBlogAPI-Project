@@ -6,7 +6,9 @@ import java.util.ArrayList;
 
 // Local Files
 import DAO.MessageDAO;
+//import DAO.AccountDAO;
 import Model.Message;
+//import Model.Account;
 
 public class MessageService
 {
@@ -22,7 +24,9 @@ public class MessageService
   // Question 3 - Process creation of messages
   public Message createMessage(Message message)
   {
-    
+    // does account exist?
+    // is message_text blank?
+    // is message_text is greater than 255?
     return message;
   }
 

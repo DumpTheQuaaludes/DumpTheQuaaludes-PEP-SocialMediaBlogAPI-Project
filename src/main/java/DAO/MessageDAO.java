@@ -16,6 +16,38 @@ import Model.Message;
 
 public class MessageDAO
 {
+  //---------------------------------------------------------------------------
+  // Question 3
+  //---------------------------------------------------------------------------
+  public Message insertMessage(Message message)
+  {
+    Connection connection = ConnectionUtil.getConnection();
+
+    try
+    {
+      String sql = "INSERT INTO messages (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?)";
+      PreparedStatement ps = connection.prepareStatement(sql);
+
+      //prepared statement
+      ps.setInt(1, message.getMessage_id());
+      ps.setString(2, message.getMessage_text());
+      ps.setLong(3, message.getTime_posted_epoch());
+      
+      ps.executeUpdate();
+      return message;
+    }
+    
+    catch(SQLException e)
+    {
+      System.out.println(e.getMessage());
+    }
+
+    return null;
+  }
+
+  //---------------------------------------------------------------------------
+  // Question 4
+  //---------------------------------------------------------------------------
   public List<Message> getAllMessages()
   {
     Connection connection = ConnectionUtil.getConnection();
@@ -47,24 +79,31 @@ public class MessageDAO
     return messages;
   }
 
-  public Message createMessage(Message message)
+  //---------------------------------------------------------------------------
+  // Question 5
+  //---------------------------------------------------------------------------
+  public Message getMessageByID(int find_message_id)
   {
     Connection connection = ConnectionUtil.getConnection();
-
     try
     {
-      String sql = "INSERT INTO messages (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?)";
+      String sql = "SELECT * FROM messages WHERE message_id = ?";
       PreparedStatement ps = connection.prepareStatement(sql);
 
-      //prepared statement
-      ps.setInt(1, message.getMessage_id());
-      ps.setString(2, message.getMessage_text());
-      ps.setLong(3, message.getTime_posted_epoch());
-      
-      ps.executeUpdate();
-      return message;
+      ps.setInt(1, find_message_id);
+
+      ResultSet rs = ps.executeQuery();
+
+      if(rs.next())
+      {
+        return new Message(rs.getInt("message_id"),
+                            rs.getInt("posted_by"),
+                            rs.getString("message_text"),
+                            rs.getLong("time_posted_epoch")
+                            );
+      }
     }
-    
+
     catch(SQLException e)
     {
       System.out.println(e.getMessage());
@@ -72,6 +111,26 @@ public class MessageDAO
 
     return null;
   }
-
   
+  //---------------------------------------------------------------------------
+  // Question 6
+  //---------------------------------------------------------------------------
+  /*
+  public Message deleteMessageFromDB(int message_id)
+  {
+    Connection connection = ConnectionUtil.getConnection();
+    
+    try
+    {
+      String sql = "";
+    }
+
+    catch(SQLException e)
+    {
+      System.out.println(e.getMessage());
+    }
+
+    return null;
+  }
+  */
 }
