@@ -21,6 +21,7 @@ public class AccountDAO
     Connection connection = ConnectionUtil.getConnection();
     List<Account> accounts = new ArrayList<>();
 
+    //
     try
     {
       String sql = "SELECT * FROM account";
@@ -29,7 +30,7 @@ public class AccountDAO
 
       while(rs.next())
       {
-        Account account = new Account(rs.getInt("iaccount_idd"),
+        Account account = new Account(rs.getInt("account_id"),
                                       rs.getString("username"),
                                       rs.getString("password"));
         accounts.add(account);                                      

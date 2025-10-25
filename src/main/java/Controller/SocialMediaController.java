@@ -64,14 +64,6 @@ public class SocialMediaController {
         return app;
     }
 
-    /**
-     * This is an example handler for an example endpoint.
-     * @param context The Javalin Context object manages information about both the HTTP request and response.
-     */
-    private void exampleHandler(Context context)
-    {
-        context.json("sample text");
-    }
 
     public <T> void jsonResponse(Context ctx, T object, int success, int failure)
     {
@@ -124,15 +116,8 @@ public class SocialMediaController {
         Message message = ctx.bodyAsClass(Message.class);
         Message create_message = messageService.createMessage(message);
 
-        if(create_message != null)
-        {
-            ctx.json(create_message).status(200);
-        }
 
-        else
-        {
-            ctx.status(400);
-        }
+        jsonResponse(ctx, create_message, 200, 400);
     }
 
     //---------------------------------------------------------------------------
