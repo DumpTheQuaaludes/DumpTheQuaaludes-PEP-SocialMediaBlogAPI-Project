@@ -116,7 +116,7 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     // Question 4
     //---------------------------------------------------------------------------
-    // saving progress for RetrieveAllMessages unti
+    // 
     private void getAllMessages(Context ctx)
     {
         List<Message> message_list = messageService.retrieveAllMessages();
