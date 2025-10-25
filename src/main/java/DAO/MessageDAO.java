@@ -27,8 +27,6 @@ public class MessageDAO
   {
     Connection connection = ConnectionUtil.getConnection();
 
-    
-
     try
     {
       String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?)";
@@ -148,7 +146,7 @@ public class MessageDAO
 
       ps.setInt(1, message_id);
 
-      ps.executeQuery();
+      ps.executeUpdate();
 
       return deleted_message;
     }
