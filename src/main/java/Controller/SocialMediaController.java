@@ -12,6 +12,8 @@ import static org.mockito.ArgumentMatchers.nullable;
 import Model.Account;
 import Model.Message;
 
+import java.util.List;
+
 /**
  * TODO: You will need to write your own endpoints and handlers for your controller. The endpoints you will need can be
  * found in readme.md as well as the test cases. You should
@@ -114,9 +116,13 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     // Question 4
     //---------------------------------------------------------------------------
+    // saving progress for RetrieveAllMessages unti
     private void getAllMessages(Context ctx)
     {
+        List<Message> message_list = messageService.retrieveAllMessages();
 
+        jsonResponse(ctx, message_list, 200, 200);
+        
     }
 
     //---------------------------------------------------------------------------

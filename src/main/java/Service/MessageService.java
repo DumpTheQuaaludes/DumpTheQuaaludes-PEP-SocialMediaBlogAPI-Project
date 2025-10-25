@@ -80,7 +80,7 @@ public class MessageService
   }
 
   // Question 4 - Retrieve all messages
-  public List<Message> retrieveMessages()
+  public List<Message> retrieveAllMessages()
   {
     return messageDAO.getAllMessages();
   }
