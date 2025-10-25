@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.Statement;
 
 // Array and List
 import java.util.ArrayList;
@@ -21,7 +22,6 @@ public class AccountDAO
     Connection connection = ConnectionUtil.getConnection();
     List<Account> accounts = new ArrayList<>();
 
-    //
     try
     {
       String sql = "SELECT * FROM account";
@@ -30,9 +30,13 @@ public class AccountDAO
 
       while(rs.next())
       {
-        Account account = new Account(rs.getInt("account_id"),
-                                      rs.getString("username"),
-                                      rs.getString("password"));
+        Account account = new Account
+        (
+          rs.getInt("account_id"),
+          rs.getString("username"),
+          rs.getString("password")
+        );
+        
         accounts.add(account);                                      
       }
     }
@@ -52,12 +56,15 @@ public class AccountDAO
     try
     {
       String sql = "INSERT INTO account (username, password) VALUES (?, ?)";
-      PreparedStatement ps = connection.prepareStatement(sql);
+      PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
       ps.setString(1, account.getUsername());
       ps.setString(2, account.getPassword());
 
-      ps.executeQuery();
+      ps.executeUpdate();
+
+      ResultSet rs = 
+
       return account;
     }
 

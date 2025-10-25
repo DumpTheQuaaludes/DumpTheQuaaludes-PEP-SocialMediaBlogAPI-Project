@@ -45,7 +45,7 @@ public class AccountService
   }
 
   // Question 2 - Process User Logins
-  public Boolean userLogin(Account account)
+  public Account userLogin(Account account)
   {
     List<Account> accounts = returnAllAccounts();
 
@@ -56,11 +56,11 @@ public class AccountService
 
       if(username_match && password_match)
       {
-        return true;
+        return a;
       }
     }
 
-    return false;
+    return null;
   }
 
 }

@@ -64,7 +64,6 @@ public class SocialMediaController {
         return app;
     }
 
-
     public <T> void jsonResponse(Context ctx, T object, int success, int failure)
     {
         if(object != null)
@@ -97,15 +96,7 @@ public class SocialMediaController {
         Account account = ctx.bodyAsClass(Account.class);
         Account account_login = accountService.createAccount(account);
 
-        if(account_login != null)
-        {
-            ctx.json(account_login).status(200);
-        }
-
-        else
-        {
-            ctx.status(401);
-        }
+        jsonResponse(ctx, account_login, 200, 401);
     }
 
     //---------------------------------------------------------------------------
