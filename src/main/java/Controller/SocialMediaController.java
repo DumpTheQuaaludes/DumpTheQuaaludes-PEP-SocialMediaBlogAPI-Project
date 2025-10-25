@@ -135,7 +135,8 @@ public class SocialMediaController {
         int message_id = Integer.parseInt(ctx.pathParam("message_id"));
 
         Message messege_delete = messageService.deleteMessage(message_id);
-        ctx.json(messege_delete).status(200);
+
+        jsonResponse(ctx, messege_delete, 200, 200);
 
     }
 
