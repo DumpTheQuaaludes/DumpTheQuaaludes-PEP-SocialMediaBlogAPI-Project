@@ -33,7 +33,7 @@ public class MessageDAO
       PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
       //prepared statement
-      ps.setInt(1, message.getMessage_id());
+      ps.setInt(1, message.getPosted_by());
       ps.setString(2, message.getMessage_text());
       ps.setLong(3, message.getTime_posted_epoch());
       
