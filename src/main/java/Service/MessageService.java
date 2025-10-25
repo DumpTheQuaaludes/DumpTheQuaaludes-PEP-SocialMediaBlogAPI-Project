@@ -86,9 +86,9 @@ public class MessageService
   }
 
   // Question 5 - Retrieve message by ID
-  public Message getMessage_id(Message message)
+  public Message getMessageByID(int message_id)
   {
-    return messageDAO.getMessageByID(message.getPosted_by());
+    return messageDAO.getMessageByID(message_id);
   }
 
   // Question 6 - Delete message identified by a message ID

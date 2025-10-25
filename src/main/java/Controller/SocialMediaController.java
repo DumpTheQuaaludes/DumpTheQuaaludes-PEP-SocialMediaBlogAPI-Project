@@ -130,6 +130,10 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     private void getMessageByID(Context ctx)
     {
+        int message_id = Integer.parseInt(ctx.pathParam("message_id"));
+        Message message_by_id = messageService.getMessageByID(message_id);
+
+        jsonResponse(ctx, message_by_id, 200, 200);
 
     }
 
