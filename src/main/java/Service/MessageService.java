@@ -92,7 +92,7 @@ public class MessageService
   }
 
   // Question 6 - Delete message identified by a message ID
-  public boolean deleteMessage(Message message)
+  public Message deleteMessage(Message message)
   {
     return messageDAO.deleteMessageFromDB(message.getPosted_by());
   }
