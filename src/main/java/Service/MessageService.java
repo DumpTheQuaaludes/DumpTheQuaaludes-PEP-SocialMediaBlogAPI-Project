@@ -44,7 +44,7 @@ public class MessageService
     }
 
     // is message_text is greater than 255?
-    if (message.getMessage_text().length() < 255)
+    if (message.getMessage_text().length() > 255)
     {
       return false;
     }
@@ -71,7 +71,7 @@ public class MessageService
   // Question 3 - Process creation of messages
   public Message createMessage(Message message)
   {
-    if(verifyMessage(message))
+    if(!verifyMessage(message))
     {
       return null;
     }

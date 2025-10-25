@@ -2,6 +2,9 @@ package DAO;
 
 // Linked List and Array
 import java.util.List;
+
+import org.slf4j.impl.StaticMDCBinder;
+
 import java.util.ArrayList;
 
 // SQL 
@@ -9,6 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.Statement;
 
 // Local 
 import Util.ConnectionUtil;
@@ -26,7 +30,7 @@ public class MessageDAO
     try
     {
       String sql = "INSERT INTO message (posted_by, message_text, time_posted_epoch) VALUES (?, ?, ?)";
-      PreparedStatement ps = connection.prepareStatement(sql);
+      PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 
       //prepared statement
       ps.setInt(1, message.getMessage_id());
@@ -34,6 +38,13 @@ public class MessageDAO
       ps.setLong(3, message.getTime_posted_epoch());
       
       ps.executeUpdate();
+
+      ResultSet rs = ps.getGeneratedKeys();
+      if(rs.next())
+      {
+        message.setMessage_id(rs.getInt(1));
+      }
+
       return message;
     }
     
@@ -63,10 +74,14 @@ public class MessageDAO
 
       while(rs.next())
       {
-        Message message = new Message(rs.getInt("message_id"), 
-                                      rs.getInt("posted_by"),
-                                      rs.getString("message_text"),
-                                      rs.getLong("time_posted_epoch"));
+        Message message = new Message
+        (
+          rs.getInt("message_id"), 
+          rs.getInt("posted_by"),
+          rs.getString("message_text"),
+          rs.getLong("time_posted_epoch")
+        );
+
         messages.add(message);
       }
     }
@@ -97,11 +112,13 @@ public class MessageDAO
 
       if(rs.next())
       {
-        return new Message(rs.getInt("message_id"),
-                            rs.getInt("posted_by"),
-                            rs.getString("message_text"),
-                            rs.getLong("time_posted_epoch")
-                            );
+        return new Message
+        (
+          rs.getInt("message_id"),
+          rs.getInt("posted_by"),
+          rs.getString("message_text"),
+          rs.getLong("time_posted_epoch")
+        );
       }
     }
 
@@ -192,11 +209,14 @@ public class MessageDAO
 
       while(rs.next())
       {
-        Message message = new Message (rs.getInt("message_id"),
-                                       user_id,
-                                       rs.getString("message_text"),
-                                       rs.getLong("time_posted_epoch")
-                                       );
+        Message message = new Message
+        (
+          rs.getInt("message_id"),
+          user_id,
+          rs.getString("message_text"),
+          rs.getLong("time_posted_epoch")
+        );
+
         messages.add(message);
       }
 
