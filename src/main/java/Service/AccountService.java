@@ -32,6 +32,17 @@ public class AccountService
   {
     List<Account> make_list = returnAllAccounts();
 
+    if(account.getPassword().length() < 4)
+    {
+      return null;
+    }
+
+    String check_if_blank = account.getUsername();
+    if(check_if_blank.isBlank())
+    {
+      return null;
+    }
+
     //check if username exists
     for(Account a : make_list)
     {

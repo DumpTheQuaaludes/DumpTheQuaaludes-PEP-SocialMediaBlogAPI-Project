@@ -49,6 +49,7 @@ public class AccountDAO
     return accounts;
   }
 
+  
   public Account createAccount(Account account)
   {
     Connection connection = ConnectionUtil.getConnection();
@@ -63,7 +64,12 @@ public class AccountDAO
 
       ps.executeUpdate();
 
-      //ResultSet rs = 
+      ResultSet rs = ps.getGeneratedKeys();
+      
+      if(rs.next())
+      {
+        account.setAccount_id(rs.getInt(1));
+      }
 
       return account;
     }
