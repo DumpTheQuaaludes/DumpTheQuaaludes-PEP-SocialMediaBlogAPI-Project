@@ -132,6 +132,10 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     private void deleteMessageByID(Context ctx)
     {
+        int message_id = Integer.parseInt(ctx.pathParam("message_id"));
+
+        Message messege_delete = messageService.deleteMessage(message_id);
+        jsonResponse(ctx, messege_delete, 200, 200);
 
     }
 

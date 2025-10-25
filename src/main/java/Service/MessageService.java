@@ -92,9 +92,9 @@ public class MessageService
   }
 
   // Question 6 - Delete message identified by a message ID
-  public Message deleteMessage(Message message)
+  public Message deleteMessage(int message_id)
   {
-    return messageDAO.deleteMessageFromDB(message.getPosted_by());
+    return messageDAO.deleteMessageFromDB(message_id);
   }
 
   // Question 7 - Update a message text identified by message ID
