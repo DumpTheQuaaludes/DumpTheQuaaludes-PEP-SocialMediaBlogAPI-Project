@@ -94,7 +94,7 @@ public class SocialMediaController {
     private void loginUser(Context ctx)
     {
         Account account = ctx.bodyAsClass(Account.class);
-        Account account_login = accountService.createAccount(account);
+        Account account_login = accountService.userLogin(account);
 
         jsonResponse(ctx, account_login, 200, 401);
     }

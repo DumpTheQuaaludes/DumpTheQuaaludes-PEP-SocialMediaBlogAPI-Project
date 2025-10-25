@@ -36,7 +36,7 @@ public class AccountDAO
           rs.getString("username"),
           rs.getString("password")
         );
-        
+
         accounts.add(account);                                      
       }
     }
@@ -63,7 +63,7 @@ public class AccountDAO
 
       ps.executeUpdate();
 
-      ResultSet rs = 
+      //ResultSet rs = 
 
       return account;
     }
