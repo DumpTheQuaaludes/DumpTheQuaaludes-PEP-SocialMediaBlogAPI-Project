@@ -73,6 +73,19 @@ public class SocialMediaController {
         context.json("sample text");
     }
 
+    public <T> void jsonResponse(Context ctx, T object, int success, int failure)
+    {
+        if(object != null)
+        {
+            ctx.json(object).status(success);
+        }
+
+        else
+        {
+            ctx.status(failure);
+        }
+    }
+
     //---------------------------------------------------------------------------
     // Question 1
     //---------------------------------------------------------------------------
@@ -81,15 +94,7 @@ public class SocialMediaController {
         Account account = ctx.bodyAsClass(Account.class);
         Account created_account = accountService.createAccount(account);
 
-        if(created_account != null)
-        {
-            ctx.json(created_account).status(200);
-        }
-
-        else
-        {
-            ctx.status(400);
-        }
+        jsonResponse(ctx, created_account, 200, 400);
     }
 
     //---------------------------------------------------------------------------
