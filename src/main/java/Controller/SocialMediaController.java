@@ -155,7 +155,10 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     private void updateMessageByID(Context ctx)
     {
+        int message_id = Integer.parseInt(ctx.pathParam("message_id"));
+        Message message_update = messageService.updateMessage(message_id);
 
+        jsonResponse(ctx, message_update, 200, 200);
     }
 
     //---------------------------------------------------------------------------
@@ -163,6 +166,9 @@ public class SocialMediaController {
     //---------------------------------------------------------------------------
     private void getMessagesByUser(Context ctx)
     {
+        int account_id = Integer.parseInt(ctx.pathParam("account_id"));
+        List<Message> message_history = messageService.getAllMessagesByUser(account_id);
 
+        jsonResponse(ctx, message_history, 200, 200);
     }
 }

@@ -35,6 +35,21 @@ public class MessageService
     this.accountDAO = accountDAO;
   }
 
+  public boolean verifyAccount(int account_id)
+  {
+    // does account exist?
+    List<Account> accounts = accountDAO.getAllAccounts();
+    for(Account a : accounts)
+    {
+      if(a.getAccount_id() == account_id)
+      {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   public boolean verifyMessage(Message message)
   {
     // is message_text blank?
@@ -49,18 +64,7 @@ public class MessageService
       return false;
     }
 
-    // does account exist?
-    boolean accountExists = false;
-    List<Account> accounts = accountDAO.getAllAccounts();
-    for(Account a : accounts)
-    {
-      if(a.getAccount_id() == message.getPosted_by())
-      {
-        accountExists = true;
-      }
-    }
-
-    if(!accountExists)
+    if(!verifyAccount(message.getPosted_by()))
     {
       return false;
     }
@@ -98,13 +102,13 @@ public class MessageService
   }
 
   // Question 7 - Update a message text identified by message ID
-  public Message updateMessage(Message message)
+  public Message updateMessage(int message_id)
   {
-    return messageDAO.updateMessageByID(message);
+    return messageDAO.updateMessageByID(message_id);
   }
 
   // Question 8 - Retrieve all messages written by a particular user
-  public List<Message> userHistoryMessage(int user_id)
+  public List<Message> getAllMessagesByUser(int user_id)
   {
     return messageDAO.getAllMessagesByUser(user_id);
   }
