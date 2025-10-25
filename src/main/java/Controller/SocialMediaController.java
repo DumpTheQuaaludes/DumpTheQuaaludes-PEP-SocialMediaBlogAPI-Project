@@ -61,7 +61,7 @@ public class SocialMediaController {
         app.patch("/messages/{message_id}", this::updateMessageByID);
 
         // Question 8: Retrieve all messages by user
-        app.post("/accounts/{account_id}/messages", this::getMessagesByUser);
+        app.get("/accounts/{account_id}/messages", this::getMessagesByUser);
 
         return app;
     }
@@ -169,6 +169,6 @@ public class SocialMediaController {
         int account_id = Integer.parseInt(ctx.pathParam("account_id"));
         List<Message> message_history = messageService.getAllMessagesByUser(account_id);
 
-        jsonResponse(ctx, message_history, 200, 200);
+        ctx.json(message_history).status(200);
     }
 }

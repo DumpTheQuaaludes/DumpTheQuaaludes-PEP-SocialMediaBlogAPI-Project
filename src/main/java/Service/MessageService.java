@@ -1,5 +1,6 @@
 package Service;
 
+import java.util.ArrayList;
 // List
 import java.util.List;
 //import java.util.ArrayList;
@@ -110,7 +111,19 @@ public class MessageService
   // Question 8 - Retrieve all messages written by a particular user
   public List<Message> getAllMessagesByUser(int user_id)
   {
-    return messageDAO.getAllMessagesByUser(user_id);
+    if(!verifyAccount(user_id))
+    {
+      return new ArrayList<>();
+    }
+
+    List<Message> messages = messageDAO.getAllMessagesByUser(user_id);
+
+    if(messages == null)
+    {
+      return new ArrayList<>();
+    }
+
+    return messages;
   }
 
 }
