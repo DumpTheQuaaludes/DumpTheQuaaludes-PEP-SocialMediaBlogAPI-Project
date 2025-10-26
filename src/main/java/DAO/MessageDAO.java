@@ -160,40 +160,35 @@ public class MessageDAO
   }
   
   //---------------------------------------------------------------------------
-  // Question 7
+  // Question 7 - Update message by ID
   //---------------------------------------------------------------------------
-  public Message updateMessageByID(int message_id)
+  public Message updateMessage(Message message)
   {
-    Connection connection = ConnectionUtil.getConnection();
+      Connection connection = ConnectionUtil.getConnection();
 
-    try
-    {
-      String sql = "SELECT * FROM message WHERE message_id = ?";
-
-      PreparedStatement ps = connection.prepareStatement(sql);
-      ps.setInt(1, message_id);
-
-      ResultSet rs = ps.executeQuery();
-
-      if(rs.next())
+      try
       {
-        return new Message
-        (
-          rs.getInt("message_id"),
-          rs.getInt("posted_by"),
-          rs.getString("message_text"),
-          rs.getLong("time_posted_epoch")
-        );
+          String sql = "UPDATE message SET message_text = ? WHERE message_id = ?";
+          PreparedStatement ps = connection.prepareStatement(sql);
+
+          ps.setString(1, message.getMessage_text());
+          ps.setInt(2, message.getMessage_id());
+
+          int rows = ps.executeUpdate();
+
+          if (rows > 0)
+          {
+              return message; // successfully updated
+          }
       }
-    }
+      catch (SQLException e)
+      {
+          System.out.println(e.getMessage());
+      }
 
-    catch(SQLException e)
-    {
-      System.out.println(e.getMessage());
-    } 
-
-    return null;
+      return null;
   }
+
 
   //---------------------------------------------------------------------------
   // Question 8

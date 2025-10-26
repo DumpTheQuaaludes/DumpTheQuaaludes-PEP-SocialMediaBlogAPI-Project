@@ -103,10 +103,27 @@ public class MessageService
   }
 
   // Question 7 - Update a message text identified by message ID
-  public Message updateMessage(int message_id)
+  public Message updateMessage(int message_id, String newText)
   {
-    return messageDAO.updateMessageByID(message_id);
+      // Validate message text
+      if (newText == null || newText.isBlank() || newText.length() > 255)
+      {
+          return null;
+      }
+
+      // Check if message exists
+      Message existing = messageDAO.getMessageByID(message_id);
+      if (existing == null)
+      {
+          // No message with this ID
+          return null;
+      }
+
+      // Apply the update
+      existing.setMessage_text(newText);
+      return messageDAO.updateMessage(existing);
   }
+
 
   // Question 8 - Retrieve all messages written by a particular user
   public List<Message> getAllMessagesByUser(int user_id)

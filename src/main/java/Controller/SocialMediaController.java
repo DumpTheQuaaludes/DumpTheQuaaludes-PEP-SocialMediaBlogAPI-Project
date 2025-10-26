@@ -150,16 +150,25 @@ public class SocialMediaController {
 
     }
 
-    //---------------------------------------------------------------------------
-    // Question 7
-    //---------------------------------------------------------------------------
-    private void updateMessageByID(Context ctx)
-    {
-        int message_id = Integer.parseInt(ctx.pathParam("message_id"));
-        Message message_update = messageService.updateMessage(message_id);
+//---------------------------------------------------------------------------
+// Question 7 - Update message text by ID
+//---------------------------------------------------------------------------
+private void updateMessageByID(Context ctx)
+{
+    int message_id = Integer.parseInt(ctx.pathParam("message_id"));
+    Message messageData = ctx.bodyAsClass(Message.class);
 
-        jsonResponse(ctx, message_update, 200, 200);
+    Message updatedMessage = messageService.updateMessage(message_id, messageData.getMessage_text());
+
+    if (updatedMessage != null)
+    {
+        ctx.json(updatedMessage).status(200);
     }
+    else
+    {
+        ctx.status(400);
+    }
+}
 
     //---------------------------------------------------------------------------
     // Question 8
