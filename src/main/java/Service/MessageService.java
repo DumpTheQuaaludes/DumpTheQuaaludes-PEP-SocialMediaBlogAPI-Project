@@ -21,6 +21,7 @@ public class MessageService
    *  time_posted_epoch (long?)
    */
 
+  //completed
   private MessageDAO messageDAO;
   private AccountDAO accountDAO;
 

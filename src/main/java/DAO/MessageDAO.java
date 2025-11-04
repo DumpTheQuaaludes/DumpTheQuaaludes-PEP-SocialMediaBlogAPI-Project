@@ -23,6 +23,7 @@ public class MessageDAO
   //---------------------------------------------------------------------------
   // Question 3
   //---------------------------------------------------------------------------
+  //completed
   public Message insertMessage(Message message)
   {
     Connection connection = ConnectionUtil.getConnection();
